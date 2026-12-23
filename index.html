@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14100e">
+<title>Zaproszenie: Symphony from Paradis, 26.05.2027</title>
+<meta property="og:title" content="Masz zaproszenie na koncert 🎻">
+<meta property="og:description" content="Attack on Titan – Symphony from Paradis · 26 maja 2027 · Berlin">
+<style>
+:root{--bg:#14100e;--card:#1f1916;--ink:#f1e7d6;--mute:#a99c8a;--red:#b3362c;--gold:#c9a45c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(120% 60% at 50% 0,#3a1712 0,var(--bg) 70%) var(--bg);color:var(--ink);
+font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;
+padding:max(28px,env(safe-area-inset-top)) 18px max(32px,env(safe-area-inset-bottom))}
+main{max-width:420px;margin:0 auto;text-align:center}
+.serif,h1{font-family:"Iowan Old Style",Palatino,Georgia,serif}
+.kicker{color:var(--gold);letter-spacing:.28em;font-size:12px;text-transform:uppercase}
+.staff{height:34px;margin:22px 0;background:repeating-linear-gradient(transparent 0 7px,rgba(201,164,92,.45) 7px 8px);position:relative}
+.staff::after{content:"♪  ♫  𝄞  ♬  ♩";white-space:pre;position:absolute;inset:0;color:var(--gold);font-size:22px;line-height:34px}
+h1{font-size:clamp(36px,11vw,50px);line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
+h1 small{display:block;font-size:.42em;color:var(--red);filter:brightness(1.35);letter-spacing:.08em;margin-top:12px}
+.sub{color:var(--mute);margin-top:10px;font-style:italic}
+.card{background:var(--card);border:1px solid rgba(201,164,92,.3);border-radius:18px;margin-top:26px;overflow:hidden;text-align:left}
+.row{padding:16px 20px}
+.row+.row{border-top:1px dashed rgba(201,164,92,.3)}
+.label{color:var(--mute);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.val{font-size:20px}
+.hint{color:var(--mute);font-size:14px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.count div{background:var(--card);border-radius:12px;padding:12px 0}
+.count b{display:block;font-size:26px;color:var(--gold);font-variant-numeric:tabular-nums}
+.count span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.btn{display:block;width:100%;margin-top:12px;padding:15px;border-radius:999px;font-family:inherit;font-weight:600;font-size:16px;
+text-decoration:none;border:1px solid var(--gold);color:var(--ink);background:transparent;cursor:pointer}
+.btn.primary{background:var(--red);border-color:var(--red)}
+.actions{margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Zaproszenie</p>
+  <div class="staff" aria-hidden="true"></div>
+  <h1>Attack on Titan<small>Symphony from Paradis</small></h1>
+  <p class="sub">The Official Orchestra Concert</p>
+
+  <section class="card">
+    <div class="row">
+      <div class="label">Kiedy</div>
+      <div class="val serif">Środa, 26 maja 2027</div>
+      <div class="hint">godz. 19:30</div>
+    </div>
+    <div class="row">
+      <div class="label">Gdzie</div>
+      <div class="val serif">Tempodrom, Berlin</div>
+      <div class="hint">Möckernstraße 10, 10963 Berlin</div>
+    </div>
+    <div class="row">
+      <div class="label">Miejsca</div>
+      <div class="val serif">Sektor 10 · Rząd 1</div>
+      <div class="hint">2 bilety, pierwszy rząd sektora</div>
+    </div>
+  </section>
+
+  <div class="count" id="count" aria-label="Odliczanie do koncertu">
+    <div><b id="d">–</b><span>dni</span></div>
+    <div><b id="h">–</b><span>godz</span></div>
+    <div><b id="m">–</b><span>min</span></div>
+    <div><b id="s">–</b><span>sek</span></div>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tempodrom+M%C3%B6ckernstra%C3%9Fe+10+Berlin" target="_blank" rel="noopener">Pokaż na mapie</a>
+  </div>
+</main>
+<script>
+
+var start = new Date('2027-05-26T19:30:00+02:00').getTime();
+function tick(){
+  var t = Math.max(0, Math.floor((start - Date.now())/1000));
+  var v = {d:Math.floor(t/86400), h:Math.floor(t/3600)%24, m:Math.floor(t/60)%60, s:t%60};
+  for (var k in v) document.getElementById(k).textContent = v[k];
+}
+tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
